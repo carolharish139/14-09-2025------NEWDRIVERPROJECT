@@ -1,0 +1,193 @@
+:root {
+  --bg: #e6f2ff;             /* רקע כללי תכול רך */
+  --card-bg: #ffffffcc;      /* כרטיס שקוף קליל */
+  --text: #1f2937;           /* טקסט ראשי */
+  --muted: #6b7280;          /* טקסט משני */
+  --primary: #2563eb;        /* כחול כפתורים */
+  --primary-hover: #1d4ed8;  /* כהה יותר בהובר */
+  --success: #16a34a;        /* ירוק */
+  --shadow: 0 20px 40px rgba(0,0,0,.12);
+  --radius: 18px;
+}
+
+/* רקע עם גרדיאנט + בלור עדין */
+.payment-page {
+  display: flex;
+  min-height: 100vh;
+  direction: rtl;
+  background:
+    radial-gradient(1200px 800px at 80% -10%, #c7e1ff 0%, transparent 60%),
+    radial-gradient(1000px 700px at -10% 110%, #b6f3ff 0%, transparent 60%),
+    var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+
+/* בועות רקע נעימות */
+.payment-page::before,
+.payment-page::after {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: .35;
+  z-index: 0;
+}
+.payment-page::before {
+  background: #a5d8ff;
+  top: -120px; left: -120px;
+}
+.payment-page::after {
+  background: #b9fbc0;
+  bottom: -140px; right: -160px;
+}
+
+/* הכרטיס המרכזי */
+.payment-container {
+  flex: 1;
+  max-width: 460px;
+  margin: clamp(40px, 7vh, 100px) auto 60px;
+  padding: 34px 28px;
+  background: var(--card-bg);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,.5);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  position: relative;
+  z-index: 1;
+  animation: floatIn .5s ease-out both;
+}
+
+@keyframes floatIn {
+  from { transform: translateY(10px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.payment-container h2 {
+  text-align: center;
+  color: var(--text);
+  margin: 0 0 18px;
+  font-size: clamp(20px, 2.6vw, 28px);
+  letter-spacing: .2px;
+}
+
+/* סיכום הזמנה */
+.payment-summary {
+  margin: 14px 0 22px;
+  padding: 14px 16px;
+  background: #f8fafc;
+  border: 1px solid #eef2f7;
+  border-radius: 14px;
+}
+
+.payment-summary label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.payment-summary input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d9e3ef;
+  border-radius: 10px;
+  background: #fff;
+  outline: none;
+  transition: box-shadow .2s ease, border-color .2s ease, transform .06s ease;
+}
+
+.payment-summary input:hover {
+  border-color: #c6d3e6;
+}
+
+.payment-summary input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(37,99,235,.12);
+}
+
+.payment-summary p {
+  margin: 8px 0;
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+.payment-summary p strong {
+  color: var(--text);
+}
+
+/* אזור כפתור/רכיב PayPal */
+.paypal-container {
+  text-align: center;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed #e5e7eb;
+}
+
+/* כפתור כללי (אם תוסיף משלך) */
+.payment-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: var(--primary);
+  color: #fff;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-weight: 700;
+  letter-spacing: .2px;
+  cursor: pointer;
+  transition: transform .06s ease, box-shadow .2s ease, background .2s ease;
+  box-shadow: 0 8px 16px rgba(37,99,235,.18);
+}
+.payment-btn:hover { background: var(--primary-hover); }
+.payment-btn:active { transform: translateY(1px); }
+.payment-btn.success {
+  background: var(--success);
+  box-shadow: 0 8px 16px rgba(22,163,74,.2);
+}
+
+/* הצגה קטנה של “תגית מחיר” אם תרצה */
+.price-badge {
+  display: inline-block;
+  padding: 6px 10px;
+  background: #eef6ff;
+  color: #1e40af;
+  border: 1px solid #dbeafe;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: .9rem;
+}
+
+/* התאמה למובייל */
+@media (max-width: 768px) {
+  .payment-page { flex-direction: column; }
+  .payment-container {
+    margin: 28px 16px 40px;
+    padding: 26px 18px;
+  }
+}
+
+/* מצב כהה אוטומטי (אופציונלי) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1220;
+    --card-bg: #0f172acc;
+    --text: #e5e7eb;
+    --muted: #a1a1aa;
+    --primary: #60a5fa;
+    --primary-hover: #3b82f6;
+    --success: #22c55e;
+  }
+  .payment-summary { background: #0b1323; border-color: #16223a; }
+  .payment-summary input { background: #0c1426; border-color: #1b2a49; color: var(--text); }
+  .payment-summary input:hover { border-color: #28406b; }
+  .payment-summary input:focus { box-shadow: 0 0 0 4px rgba(96,165,250,.18); }
+  .paypal-container { border-top-color: #233456; }
+}

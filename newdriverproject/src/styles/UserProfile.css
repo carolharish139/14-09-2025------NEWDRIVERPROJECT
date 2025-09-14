@@ -1,0 +1,155 @@
+/* ===== דף פרופיל משתמש ===== */
+
+/* פריסת דף כללית */
+.user-profile {
+  display: flex;
+  direction: rtl;
+  background-color: #b3ddee;
+  min-height: 100vh;
+  margin-left: 1350px;
+}
+
+/* אזור התוכן ליד התפריט */
+.profile-content {
+  display: grid;
+  grid-template-columns: 360px 1fr; /* משמאל קטן לפרטי משתמש, מימין רחב לסטטיסטיקות */
+  gap: 24px;
+  width: 100%;
+  padding: 40px 40px 40px 24px;
+  /* אם SideMenu קבוע בצד ימין – שומרים רווח */
+  margin-right: 220px;
+}
+
+/* כרטיסיות כלליות */
+.card {
+  background-color: #ffffff;
+  padding: 24px 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+/* ===== קופסת פרטי המשתמש (עמודה שמאלית) ===== */
+.user-info h2 {
+  font-size: 22px;
+  margin: 0 0 14px;
+  color: #004d40;
+  text-align: center;
+}
+
+.user-info p {
+  margin: 10px 0;
+  font-size: 15px;
+  color: #333;
+  line-height: 1.5;
+}
+
+.user-info p strong {
+  color: #00796b;
+}
+
+.user-info input {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.btn-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.edit-button,
+.user-info button {
+  background-color: #0077b6;
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  font-size: 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.user-info button.secondary {
+  background-color: #94a3b8;
+}
+
+.edit-button:hover,
+.user-info button:hover {
+  background-color: #005f8d;
+}
+
+.user-info button.secondary:hover {
+  background-color: #64748b;
+}
+
+/* ===== פאנל הסטטיסטיקה (עמודה ימנית) ===== */
+.stats-panel h3 {
+  margin: 0 0 12px;
+  text-align: center;
+  color: #004d40;
+}
+
+/* תיבות המספרים */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.stat-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stat-box span {
+  color: #475569;
+  font-size: 14px;
+}
+
+.stat-box b {
+  color: #111827;
+  font-size: 16px;
+}
+
+/* גרפים */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(260px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.chart-wrap {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.chart-wrap h4 {
+  margin: 0 0 8px;
+  text-align: center;
+  color: #0f766e;
+  font-size: 15px;
+}
+
+/* ===== רספונסיביות ===== */
+@media (max-width: 1100px) {
+  .profile-content {
+    grid-template-columns: 1fr;
+    margin-right: 16px; /* פחות רווח למסכים צרים */
+  }
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .charts-grid { grid-template-columns: 1fr; }
+}

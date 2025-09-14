@@ -1,0 +1,156 @@
+.teacher-home {
+  direction: rtl;
+  min-height: 100vh;
+  background-color: #f5f7fa;
+  display: flex;
+  justify-content: center;  /* מרכז אופקית */
+  align-items: flex-start;  /* או center למרכז גם אנכית */
+  padding-top: 40px;        /* קצת רווח מלמעלה */
+}
+
+.teacher-main-content {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 30px 40px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  max-width: 800px;
+  width: 100%;
+}
+
+.lessons-section {
+  margin-top: 20px;
+}
+
+.lessons-section h3 {
+  margin-top: 30px;
+  color: #2c3e50;
+}
+
+.lesson-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.lesson-table th,
+.lesson-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #ccc;
+  text-align: right;
+}
+
+.lesson-table th {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.lesson-table tr:hover {
+  background-color: #f0f0f0;
+}
+
+
+/* פריסת הדף – כפי שיש אצלך */
+.teacher-home {
+  direction: rtl;
+  min-height: 100vh;
+  background-color: #f5f7fa;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 16px 80px;
+}
+
+.teacher-section {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px 24px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  width: 100%;
+  max-width: 1100px;
+  margin-bottom: 18px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.section-header h3 {
+  margin: 0;
+  color: #1f2937;
+}
+
+.section-header button {
+  border: none;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #111827;
+  color: #fff;
+  cursor: pointer;
+}
+.section-header button:disabled {
+  opacity: .6;
+  cursor: default;
+}
+
+/* טבלה אחידה לכל הסקשנים החדשים/הקיימים */
+.teacher-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+  font-size: 0.95rem;
+}
+.teacher-table th,
+.teacher-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: right;
+  vertical-align: middle;
+}
+.teacher-table th {
+  background-color: #111827;
+  color: #fff;
+  position: sticky;
+  top: 0;
+}
+
+/* “צ’יפים” לסטטוסים */
+.chip {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  border: 1px solid transparent;
+}
+
+/* שיעור */
+.chip-status.completed { background:#e8f7ef; color:#065f46; border-color:#a7f3d0; }
+.chip-status.scheduled { background:#eef2ff; color:#4338ca; border-color:#c7d2fe; }
+.chip-status.cancelled_by_student { background:#fff7ed; color:#9a3412; border-color:#fed7aa; }
+.chip-status.cancelled_by_teacher { background:#fef2f2; color:#991b1b; border-color:#fecaca; }
+
+/* תשלום */
+.chip-pay.paid { background:#ecfdf5; color:#065f46; border-color:#a7f3d0; }
+.chip-pay.unpaid { background:#fef2f2; color:#991b1b; border-color:#fecaca; }
+
+
+/* קיים אצלך... */
+.teacher-home { direction: rtl; }
+
+/* כפתור פתיחת סלוט */
+.btn-open-slot {
+  background: #10b981;
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.btn-open-slot:hover {
+  background: #0ea371;
+}

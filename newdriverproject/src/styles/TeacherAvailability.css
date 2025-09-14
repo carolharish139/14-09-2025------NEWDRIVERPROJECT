@@ -1,0 +1,321 @@
+/* ===== עיצוב מוגבל לעמוד הזה בלבד ===== */
+.teacher-availability-page{
+  --ta-sidemenu-w: 260px;
+  --ta-green: #22c55e;
+  --ta-green-600: #16a34a;
+  --ta-red: #ef4444;
+  --ta-red-600: #dc2626;
+  --ta-border: #e5e7eb;
+  --ta-ink: #0f172a;
+  --ta-bg: #f8fafc;
+  --ta-card: #ffffff;
+  --ta-shadow: 0 8px 24px rgba(15, 23, 42, .08);
+
+  display: grid;
+  grid-template-columns: 1fr var(--ta-sidemenu-w);
+  gap: 16px;
+  align-items: start;
+
+  direction: rtl;
+  text-align: right;
+  background: var(--ta-bg);
+  padding: 16px;
+}
+
+/* התוכן */
+.teacher-availability-page .availability-content{
+  background: var(--ta-card);
+  border-radius: 16px;
+  box-shadow: var(--ta-shadow);
+  padding: 24px;
+  margin-right: 250px;
+  color: var(--ta-ink);
+  min-width: 0;
+}
+
+/* התפריט */
+.teacher-availability-page .ta-sidemenu{
+  position: sticky;
+  top: 12px;
+  align-self: start;
+}
+
+/* רספונסיביות כללית */
+@media (max-width: 900px){
+  .teacher-availability-page{ grid-template-columns: 1fr; }
+  .teacher-availability-page .ta-sidemenu{ position: static; }
+}
+
+/* כותרות והודעות */
+.teacher-availability-page h2{
+  margin: 0 0 18px;
+  color: #0d47a1;
+  font-size: 28px;
+}
+.teacher-availability-page h3{
+  margin: 22px 0 10px;
+  font-weight: 800;
+}
+.teacher-availability-page .message-success{ color: var(--ta-green-600); font-weight: 700; }
+.teacher-availability-page .ta-error{ color: var(--ta-red-600); font-weight: 700; }
+
+/* שורת בחירת תאריך */
+.teacher-availability-page .date-row{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 12px;
+}
+.teacher-availability-page .date-row input[type="date"]{
+  padding: 10px 14px;
+  border: 1px solid var(--ta-border);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,.05);
+  outline: none;
+  direction: ltr;
+  text-align: center;
+}
+.teacher-availability-page .date-row input[type="date"]:focus{
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 4px rgba(59,130,246,.15);
+}
+
+/* פעולות יום */
+.teacher-availability-page .day-actions{
+  display: flex;
+  gap: 10px;
+  margin: 8px 0 16px;
+}
+.teacher-availability-page .day-actions button{
+  border: 1px solid var(--ta-border);
+  background: #fff;
+  color: var(--ta-ink);
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: 700;
+  box-shadow: var(--ta-shadow);
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+.teacher-availability-page .day-actions button:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(0,0,0,.08);
+}
+
+/* גריד השעות */
+.teacher-availability-page .hours-grid{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 4px;
+  margin-top: 10px;
+}
+
+/* כפתורי שעה – pill */
+.teacher-availability-page .hour-pill{
+  min-width: 72px;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  border: 1px solid #0b3a1180;
+  background: #e9fbe9;
+  color: #0b3a11;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0,0,0,.10);
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease, background .15s ease;
+}
+.teacher-availability-page .hour-pill:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0,0,0,.12);
+}
+
+/* מצבים */
+.teacher-availability-page .hour-pill.available{ background: #e7fbe9; color: #0b3a11; }
+.teacher-availability-page .hour-pill.unavailable{
+  background: #fde2e2;
+  color: #7a0c0c;
+  border-color: #7a0c0c80;
+}
+.teacher-availability-page .hour-pill.booked,
+.teacher-availability-page .hour-pill:disabled{
+  background: #eceff3;
+  color: #475569;
+  border-color: #0000001a;
+  cursor: not-allowed;
+  opacity: .7;
+}
+
+/* טבלאות השיעורים */
+.teacher-availability-page .lessons-section{
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: var(--ta-shadow);
+  overflow: hidden;
+  padding: 12px;
+}
+.teacher-availability-page .lesson-table{ width: 100%; border-collapse: collapse; }
+.teacher-availability-page .lesson-table thead th{
+  background: var(--ta-green);
+  color: #fff;
+  font-weight: 800;
+  padding: 12px;
+  text-align: right;
+}
+.teacher-availability-page .lesson-table tbody td{
+  padding: 12px;
+  border-top: 1px solid var(--ta-border);
+  text-align: right;
+}
+.teacher-availability-page .lesson-table .time-cell{ direction: ltr; text-align: left; }
+.teacher-availability-page .lesson-table tbody tr:nth-child(even){ background: #fafafa; }
+.teacher-availability-page .lesson-table button{
+  background: var(--ta-red);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: filter .15s ease, transform .15s ease;
+  box-shadow: 0 8px 16px rgba(239,68,68,.2);
+}
+.teacher-availability-page .lesson-table button:hover{ filter: brightness(1.05); transform: translateY(-1px); }
+
+/* ===== סרגל פילטרים של היסטוריה ===== */
+.history-filters{
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+  margin: 8px 0 12px;
+}
+.history-search-input{
+  width: 85%;
+  padding: 10px 12px;
+  border: 1px solid var(--ta-border);
+  border-radius: 10px;
+  outline: none;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,.04);
+}
+.history-search-input:focus{
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 4px rgba(59,130,246,.12);
+}
+.date-range{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid var(--ta-border);
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+.date-range label{ color: #475569; font-size: 13px; }
+.date-range input[type="date"]{
+  padding: 8px 10px;
+  border: 1px solid var(--ta-border);
+  border-radius: 8px;
+  direction: ltr;
+  text-align: center;
+  outline: none;
+  background: #fff;
+}
+.date-range input[type="date"]:focus{
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 3px rgba(59,130,246,.12);
+}
+
+/* כפתור רענון */
+.btn-refresh{
+  border: 1px solid var(--ta-border);
+  background: #ffffff;
+  color: var(--ta-ink);
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: 700;
+  box-shadow: var(--ta-shadow);
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn-refresh:hover{ transform: translateY(-1px); box-shadow: 0 10px 24px rgba(0,0,0,.08); }
+
+/* === Summary (טווח תאריכים) === */
+.ta-summary{
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 16px;
+  margin: 12px 0 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,.05);
+}
+.ta-summary-row{
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+.ta-summary-field{ display: flex; flex-direction: column; gap: 6px; }
+.ta-summary-field label{ color: #475569; font-weight: 600; font-size: 14px; }
+.ta-summary-field input[type="date"]{
+  padding: 10px 12px; border: 1px solid #e5e7eb; border-radius: 10px;
+  background: #f8fafc; font-size: 15px; direction: ltr; text-align: center; outline: none;
+}
+.ta-summary-field input[type="date"]:focus{
+  border-color: #93c5fd; box-shadow: 0 0 0 4px rgba(59,130,246,.15);
+}
+.ta-summary-btn{
+  background: #0ea5e9; color: #fff; border: 0; border-radius: 10px;
+  padding: 10px 16px; cursor: pointer; box-shadow: 0 2px 8px rgba(14,165,233,.25);
+}
+.ta-summary-btn:hover{ background:#0284c7; }
+.ta-summary-btn:disabled{ background:#93c5fd; cursor:not-allowed; box-shadow:none; }
+
+/* KPI */
+.ta-kpis{ display: grid; gap: 10px; margin-top: 14px; }
+.ta-kpis.k4{ grid-template-columns: repeat(4, minmax(0,1fr)); }
+.ta-kpis.k2{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+.kpi-box{
+  background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+  padding: 12px; display: flex; align-items: center; justify-content: space-between;
+}
+.kpi-box span{ color:#475569; font-size:14px; }
+.kpi-box b{ color:#111827; font-size:16px; }
+
+/* ===== בלוקים (כרטיסים) ===== */
+.ta-block{
+  background: var(--ta-card);
+  border-radius: 16px;
+  box-shadow: var(--ta-shadow);
+  padding: 18px;
+  margin: 16px 0;
+}
+.block-head{
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.block-title{
+  margin: 0 0 10px 0; font-weight: 800; color: #0f172a;
+}
+.ta-block .date-row{ margin-top: 6px; }
+.ta-block .lessons-section{ margin-top: 6px; }
+
+
+
+/* מובייל/טאבלט: עמודה אחת */
+@media (max-width: 900px){
+  .ta-kpis.k4, .ta-kpis.k2{ grid-template-columns: 1fr; }
+  .charts-grid{ grid-template-columns: 1fr; }
+}
+
+/* סטטוס תלמידים */
+.students-stats{
+  display: flex; gap: 8px; margin-top: 12px; align-items: center; flex-wrap: wrap;
+}
+.pill{ background:#f1f5f9; border:1px solid #e2e8f0; border-radius:9999px; padding:8px 12px; font-weight:600; }
+.pill-link{ background:#eef2ff; border-color:#c7d2fe; cursor:pointer; }
+.blocked-list{ margin: 10px 0 0; padding: 0 16px; list-style: disc; color:#334155; }
+.blocked-list li{ margin: 4px 0; }
+
